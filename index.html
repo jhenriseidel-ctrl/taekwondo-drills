@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet"></noscript>
-<link rel="preload" as="image" href="assets/app-home.webp">
+<link rel="preload" as="image" href="assets/vsl-poster.jpg">
 <style>
   :root { --red:#E3262B; --red-d:#b51d21; --blue:#1d5fd6; --ink:#0b0b0b; --ink2:#151515; --line:#262626; --muted:#a3a3a3; --paper:#f6f3ee; }
   * { box-sizing:border-box; margin:0; padding:0; }
@@ -42,6 +42,14 @@
   /* phone frame with the real app */
   .phone { width:100%; max-width:300px; margin:0 auto; border-radius:34px; padding:10px; background:#1b1b1b; box-shadow:0 0 0 2px #333, 0 30px 70px rgba(29,95,214,.35); }
   .phone img { border-radius:26px; width:100%; height:auto; }
+  /* VSL player */
+  .vsl { position:relative; width:100%; max-width:380px; margin:0 auto; aspect-ratio:9/16; border-radius:18px; overflow:hidden; background:#000; box-shadow:0 0 0 2px #2a2a2a, 0 30px 70px rgba(227,38,43,.25); }
+  .vsl video { width:100%; height:100%; object-fit:cover; }
+  .vsl .unmute { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(0,0,0,.25); border:0; cursor:pointer; }
+  .vsl .unmute span { background:var(--red); color:#fff; font-weight:900; font-size:15px; text-transform:uppercase; letter-spacing:.04em; padding:16px 22px; border-radius:14px; box-shadow:0 10px 30px rgba(0,0,0,.5); display:flex; gap:10px; align-items:center; text-align:left; line-height:1.25; animation:pulse 1.6s infinite; }
+  .vsl .unmute small { display:block; font-weight:600; font-size:12px; text-transform:none; letter-spacing:0; opacity:.9; }
+  .vsl .bar { position:absolute; left:0; bottom:0; height:5px; background:var(--red); width:0; transition:width .25s linear; }
+  @keyframes pulse { 0%,100% { transform:scale(1); } 50% { transform:scale(1.05); } }
   .chips { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:22px auto 0; max-width:460px; }
   .chips span { border:1px solid #333; background:#141414; border-radius:99px; padding:6px 12px; font-size:13px; font-weight:700; }
 
@@ -161,7 +169,14 @@ fbq('track','PageView');
     <h1><span class="big">500+</span>Taekwondo Games, Drills &amp; Class Activities</h1>
     <p class="sub">The ready-to-use activity library and session builder that saves you hours of planning and keeps every class fresh, organized and fun — starting with your very next class.</p>
 
-    <div class="phone"><img src="assets/app-home.webp" alt="Taekwondo Coach Toolkit app: 500 ready-to-use Taekwondo activities and 10 training modules" width="640" height="1200" fetchpriority="high"></div>
+    <div class="vsl" id="vsl">
+      <video id="vslVideo" src="assets/vsl.mp4" poster="assets/vsl-poster.jpg" playsinline muted autoplay loop preload="auto"></video>
+      <button class="unmute" id="unmute" aria-label="Click to listen">
+        <span><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M3 10v4h4l5 4V6L7 10H3zm13.5 2a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg>
+          <span>Your video is already playing<small>Click here to listen</small></span></span>
+      </button>
+      <div class="bar" id="bar"></div>
+    </div>
     <div class="chips"><span>Warm-ups</span><span>Kicks</span><span>Footwork</span><span>Pad work</span><span>Poomsae</span><span>Sparring</span><span>Games</span></div>
 
     <div class="cta-wrap">
@@ -341,6 +356,14 @@ fbq('track','PageView');
     hh.textContent = pad(Math.floor(s / 3600)); mm.textContent = pad(Math.floor((s % 3600) / 60)); ss.textContent = pad(s % 60);
   };
   tick(); setInterval(tick, 1000);
+
+  // VSL: autoplay muted; first click restarts with sound (VSL-player style)
+  const v = document.getElementById("vslVideo"), um = document.getElementById("unmute"), bar = document.getElementById("bar");
+  um.addEventListener("click", () => {
+    v.loop = false; v.muted = false; v.currentTime = 0; v.play(); um.remove();
+    v.addEventListener("click", () => (v.paused ? v.play() : v.pause()));
+  });
+  v.addEventListener("timeupdate", () => { if (!v.muted) bar.style.width = (v.currentTime / v.duration) * 100 + "%"; });
 
   // pass UTM / tracking params from the page URL to the Hotmart checkout links
   const qs = new URLSearchParams(location.search);
