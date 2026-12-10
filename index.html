@@ -109,14 +109,25 @@
   .plan li.bonus-li b { background:var(--red); color:#fff; font-size:10px; font-weight:900; padding:1px 6px; border-radius:4px; margin-right:6px; letter-spacing:.05em; }
   .plan .kit { width:100%; height:auto; border-radius:14px; margin:6px 0 16px; }
 
-  .rail { display:flex; gap:14px; overflow-x:auto; scroll-snap-type:x mandatory; padding:6px 20px 14px; margin:24px -20px 0; scrollbar-width:none; }
+  /* app showcase */
+  .showcase { position:relative; overflow:hidden; padding:64px 0 60px; background:radial-gradient(75% 42% at 50% 56%, rgba(227,38,43,.42), rgba(227,38,43,.10) 60%, transparent 100%), linear-gradient(180deg, #0b0b0b, #170b0c 50%, #0b0b0b); }
+  .rail { --w:min(66vw, 290px); position:relative; display:flex; overflow-x:auto; scroll-snap-type:x mandatory; overscroll-behavior-x:contain; padding:26px calc(50% - var(--w) / 2) 40px; margin-top:8px; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
   .rail::-webkit-scrollbar { display:none; }
-  .slide { flex:0 0 72%; scroll-snap-align:center; border-radius:18px; overflow:hidden; background:radial-gradient(circle at 50% 35%, #5a1518, #1a0a0b 75%); border:1px solid var(--line); }
-  .slide img { width:100%; height:auto; display:block; padding:14px 10px 12px; }
-  .slide .cap { padding:12px 14px 14px; background:var(--ink2); }
-  .slide .cap h3 { font-size:15px; font-weight:900; }
-  .slide .cap p { font-size:13px; color:#bdbdbd; }
-  .rail-count { text-align:center; color:var(--muted); font-size:13px; font-weight:700; }
+  .rail:focus-visible { outline:2px solid var(--red); outline-offset:-4px; }
+  .slide { flex:0 0 var(--w); scroll-snap-align:center; cursor:pointer; }
+  .slide img { width:100%; height:auto; transform:scale(calc(1.04 - .2 * var(--d, 0))); opacity:calc(1 - .55 * var(--d, 0)); filter:drop-shadow(0 22px 26px rgba(0,0,0,.6)); will-change:transform; }
+  .show-cap { text-align:center; min-height:84px; padding:0 24px; transition:opacity .18s; }
+  .show-cap.swap { opacity:0; }
+  .show-cap h3 { font-family:Anton, Impact, sans-serif; font-weight:400; font-size:27px; line-height:1.1; text-transform:uppercase; letter-spacing:.01em; }
+  .show-cap p { color:#d4d4d4; font-size:15px; margin-top:6px; }
+  .show-nav { display:flex; align-items:center; justify-content:center; gap:16px; margin-top:12px; }
+  .show-nav > button { display:grid; place-items:center; width:46px; height:46px; border-radius:50%; border:1px solid rgba(255,255,255,.22); background:rgba(255,255,255,.07); color:#fff; cursor:pointer; }
+  .show-nav > button:disabled { opacity:.3; cursor:default; }
+  .show-nav > button:focus-visible { outline:3px solid #fff; outline-offset:3px; }
+  .show-nav svg { width:20px; height:20px; }
+  .dots { display:flex; gap:7px; }
+  .dots i { width:7px; height:7px; border-radius:9px; background:rgba(255,255,255,.28); transition:width .25s, background .25s; }
+  .dots i.on { width:24px; background:var(--red); }
 
   .guarantee { text-align:center; }
   .seal { width:150px; height:150px; margin:0 auto 18px; border-radius:50%; background:radial-gradient(circle at 50% 35%, #ff4a4f, var(--red) 60%, var(--red-d)); display:flex; flex-direction:column; align-items:center; justify-content:center; box-shadow:0 0 0 8px rgba(227,38,43,.2); }
@@ -142,7 +153,7 @@
   @media (min-width:720px) {
     .hero h1 { font-size:54px; } .hero h1 .big { font-size:120px; }
     h2 { font-size:46px; }
-    .slide { flex-basis:34%; }
+    .rail { --w:300px; }
     .sticky { display:none; }
   }
   /* Instructor conversations */
@@ -241,22 +252,25 @@ fbq('track','PageView');
 </section>
 
 <!-- 3. Product carousel -->
-<section>
-  <div class="wrap">
-    <div class="center"><span class="eyebrow">Look inside</span><h2>A preview of what you'll receive</h2><p class="lead">Swipe to see the app.</p></div>
-    <div class="rail" id="rail">
-      <div class="slide"><img src="assets/new-home.webp" alt="Home screen of the Taekwondo Coach app" loading="lazy" width="640" height="1138"><div class="cap"><h3>Ready for your next class</h3><p>Today's activity and the full library in one place.</p></div></div>
-      <div class="slide"><img src="assets/new-library.webp" alt="Activity library with search and filters" loading="lazy" width="640" height="1138"><div class="cap"><h3>Find any activity fast</h3><p>Search and filter by type and age.</p></div></div>
-      <div class="slide"><img src="assets/new-activity.webp" alt="Target Kick Challenge activity page" loading="lazy" width="640" height="1138"><div class="cap"><h3>Every activity, explained</h3><p>Goal, equipment, steps and coach cue.</p></div></div>
-      <div class="slide"><img src="assets/new-footwork.webp" alt="Footwork and agility activities" loading="lazy" width="640" height="1138"><div class="cap"><h3>Footwork &amp; agility</h3><p>Ladder, cone and reaction drills.</p></div></div>
-      <div class="slide"><img src="assets/new-partner.webp" alt="Partner games" loading="lazy" width="640" height="1138"><div class="cap"><h3>Partner games</h3><p>Keep students moving together.</p></div></div>
-      <div class="slide"><img src="assets/new-poomsae.webp" alt="Poomsae practice" loading="lazy" width="640" height="1138"><div class="cap"><h3>Poomsae practice</h3><p>Stance, sequence and coaching cues.</p></div></div>
-      <div class="slide"><img src="assets/new-videos.webp" alt="Training videos" loading="lazy" width="640" height="1138"><div class="cap"><h3>Training videos</h3><p>Watch the drill. Bring it to class.</p></div></div>
-      <div class="slide"><img src="assets/new-builder.webp" alt="Session builder" loading="lazy" width="640" height="1138"><div class="cap"><h3>Build your session</h3><p>Pick age, level, length, focus and equipment.</p></div></div>
-      <div class="slide"><img src="assets/new-class.webp" alt="Ready-made 45-minute class plan" loading="lazy" width="640" height="1138"><div class="cap"><h3>Your class, ready to run</h3><p>From warm-up to cool-down.</p></div></div>
-      <div class="slide"><img src="assets/new-resources.webp" alt="Coach resources" loading="lazy" width="640" height="1138"><div class="cap"><h3>Coach resources</h3><p>Lesson planner, kicking guide and checklist.</p></div></div>
-    </div>
-    <p class="rail-count"><span id="railN">1</span> / 10</p>
+<section class="showcase">
+  <div class="wrap center"><span class="eyebrow">Look inside</span><h2>A preview of what <span class="red" style="display:block">you'll receive</span></h2><p class="lead">Swipe to explore the app.</p></div>
+  <div class="rail" id="rail" tabindex="0" aria-label="App screens">
+      <div class="slide"><img src="assets/new-resources.webp" alt="Coach resources" loading="lazy" width="640" height="1138"><div class="cap sr-only"><h3>Coach resources</h3><p>Lesson planner, kicking guide and checklist.</p></div></div>
+      <div class="slide"><img src="assets/new-home.webp" alt="Home screen of the Taekwondo Coach app" loading="lazy" width="640" height="1138"><div class="cap sr-only"><h3>Ready for your next class</h3><p>Today's activity and the full library in one place.</p></div></div>
+      <div class="slide"><img src="assets/new-library.webp" alt="Activity library with search and filters" loading="lazy" width="640" height="1138"><div class="cap sr-only"><h3>Find any activity fast</h3><p>Search and filter by type and age.</p></div></div>
+      <div class="slide"><img src="assets/new-activity.webp" alt="Target Kick Challenge activity page" loading="lazy" width="640" height="1138"><div class="cap sr-only"><h3>Every activity, explained</h3><p>Goal, equipment, steps and coach cue.</p></div></div>
+      <div class="slide"><img src="assets/new-footwork.webp" alt="Footwork and agility activities" loading="lazy" width="640" height="1138"><div class="cap sr-only"><h3>Footwork &amp; agility</h3><p>Ladder, cone and reaction drills.</p></div></div>
+      <div class="slide"><img src="assets/new-partner.webp" alt="Partner games" loading="lazy" width="640" height="1138"><div class="cap sr-only"><h3>Partner games</h3><p>Keep students moving together.</p></div></div>
+      <div class="slide"><img src="assets/new-poomsae.webp" alt="Poomsae practice" loading="lazy" width="640" height="1138"><div class="cap sr-only"><h3>Poomsae practice</h3><p>Stance, sequence and coaching cues.</p></div></div>
+      <div class="slide"><img src="assets/new-videos.webp" alt="Training videos" loading="lazy" width="640" height="1138"><div class="cap sr-only"><h3>Training videos</h3><p>Watch the drill. Bring it to class.</p></div></div>
+      <div class="slide"><img src="assets/new-builder.webp" alt="Session builder" loading="lazy" width="640" height="1138"><div class="cap sr-only"><h3>Build your session</h3><p>Pick age, level, length, focus and equipment.</p></div></div>
+      <div class="slide"><img src="assets/new-class.webp" alt="Ready-made 45-minute class plan" loading="lazy" width="640" height="1138"><div class="cap sr-only"><h3>Your class, ready to run</h3><p>From warm-up to cool-down.</p></div></div>
+  </div>
+  <div class="show-cap" id="showCap" aria-live="polite"><h3>Ready for your next class</h3><p>Today's activity and the full library in one place.</p></div>
+  <div class="show-nav">
+    <button type="button" id="railPrev" aria-label="Previous screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+    <button type="button" id="railNext" aria-label="Next screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>
   </div>
 </section>
 
@@ -432,11 +446,37 @@ fbq('track','PageView');
     });
   });
 
-  const rail = document.getElementById("rail");
-  const io = new IntersectionObserver((es) => es.forEach((e) => {
-    if (e.isIntersecting && e.intersectionRatio > 0.6) railN.textContent = [...rail.children].indexOf(e.target) + 1;
-  }), { root: rail, threshold: [0, 0.6, 1] });
-  [...rail.children].forEach((s) => io.observe(s));
+  // App showcase: the centered phone is full size, neighbours shrink and fade
+  (() => {
+    const rail = document.getElementById("rail"), slides = [...rail.children], cap = document.getElementById("showCap"),
+      dots = document.getElementById("dots"), prev = document.getElementById("railPrev"), next = document.getElementById("railNext");
+    const calm = matchMedia("(prefers-reduced-motion: reduce)");
+    let active = 1, frame = 0, swapT = 0;
+    slides.forEach(() => dots.append(document.createElement("i")));
+    const left = (i) => slides[i].offsetLeft - slides[0].offsetLeft;
+    const go = (i, behavior) => rail.scrollTo({ left: left(Math.max(0, Math.min(slides.length - 1, i))), behavior: behavior || (calm.matches ? "auto" : "smooth") });
+    const mark = () => {
+      [...dots.children].forEach((d, i) => d.classList.toggle("on", i === active));
+      prev.disabled = active === 0; next.disabled = active === slides.length - 1;
+    };
+    const paint = () => {
+      frame = 0;
+      const w = slides[0].offsetWidth, pos = rail.scrollLeft / w, near = Math.max(0, Math.min(slides.length - 1, Math.round(pos)));
+      slides.forEach((s, i) => s.style.setProperty("--d", Math.min(1, Math.abs(i - pos)).toFixed(3)));
+      if (near === active) return;
+      active = near; mark(); cap.classList.add("swap"); clearTimeout(swapT);
+      swapT = setTimeout(() => { cap.innerHTML = slides[active].querySelector(".cap").innerHTML; cap.classList.remove("swap"); }, 160);
+    };
+    rail.addEventListener("scroll", () => { if (!frame) frame = requestAnimationFrame(paint); }, { passive: true });
+    slides.forEach((s, i) => s.addEventListener("click", () => go(i)));
+    prev.addEventListener("click", () => go(active - 1));
+    next.addEventListener("click", () => go(active + 1));
+    rail.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); go(active + (e.key === "ArrowLeft" ? -1 : 1)); }
+    });
+    addEventListener("resize", () => go(active, "auto"), { passive: true });
+    mark(); go(1, "auto"); paint();
+  })();
 
   const sticky = document.getElementById("sticky"), offer = document.getElementById("offer");
   addEventListener("scroll", () => {
