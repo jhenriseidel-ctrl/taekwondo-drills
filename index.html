@@ -77,12 +77,16 @@
   .light { background:var(--paper); color:var(--ink); }
   .light .lead { color:#444; }
 
-  .bonus { display:grid; grid-template-columns:110px 1fr; gap:16px; align-items:center; background:#fff; border:1px solid #e7e2da; border-radius:16px; padding:14px; margin-top:14px; }
-  .bonus img { border-radius:10px; aspect-ratio:1; object-fit:cover; }
-  .bonus .tag { display:inline-block; background:var(--red); color:#fff; font-size:11px; font-weight:900; letter-spacing:.08em; padding:3px 8px; border-radius:6px; text-transform:uppercase; }
-  .bonus h3 { font-size:17px; font-weight:900; margin:6px 0 4px; line-height:1.2; }
-  .bonus p { font-size:14px; color:#555; }
-  .bonus .free { font-weight:900; color:var(--red); font-size:13px; margin-top:6px; }
+  .bonuses { display:grid; gap:18px; margin-top:26px; }
+  .bonus { background:#fff; border:1px solid #e7e2da; border-radius:20px; padding:18px 20px 22px; box-shadow:0 14px 34px rgba(40,20,10,.08); }
+  .bonus img { width:100%; max-width:330px; height:auto; margin:0 auto 14px; }
+  .bonus .tag { display:inline-block; background:var(--red); color:#fff; font-size:12px; font-weight:900; letter-spacing:.08em; padding:4px 10px; border-radius:6px; text-transform:uppercase; }
+  .bonus h3 { font-family:Anton, Impact, sans-serif; font-weight:400; text-transform:uppercase; font-size:27px; margin:10px 0 6px; line-height:1.08; }
+  .bonus p { font-size:15px; color:#444; }
+  .bonus ul { list-style:none; display:grid; gap:7px; margin:12px 0 14px; }
+  .bonus li { font-size:14.5px; font-weight:700; padding-left:26px; position:relative; }
+  .bonus li::before { content:"✓"; position:absolute; left:0; color:var(--red); font-weight:900; }
+  .bonus .free { font-weight:900; color:#c01c21; font-size:14px; border-top:1px dashed #ddd5c9; padding-top:12px; }
 
   .timer-sec { background:var(--red); padding:26px 0; text-align:center; }
   .timer-sec .lbl { font-weight:900; text-transform:uppercase; letter-spacing:.12em; font-size:13px; }
@@ -91,7 +95,7 @@
   .timer b { display:block; font-family:Anton, sans-serif; font-size:40px; font-weight:400; line-height:1; }
   .timer small { font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.1em; color:#bbb; }
 
-  .plans { display:grid; gap:22px; margin-top:28px; }
+  .plans { display:grid; gap:34px; margin-top:28px; }
   .plan { position:relative; border-radius:20px; padding:26px 22px; background:#fff; color:var(--ink); border:1px solid #e7e2da; }
   .plan.best { background:var(--ink); color:#fff; border:3px solid var(--red); box-shadow:0 25px 60px rgba(227,38,43,.3); }
   .plan .badge { position:absolute; top:-15px; left:50%; transform:translateX(-50%); background:var(--red); color:#fff; font-size:12px; font-weight:900; letter-spacing:.08em; text-transform:uppercase; padding:6px 14px; border-radius:99px; white-space:nowrap; }
@@ -318,14 +322,26 @@ fbq('track','PageView');
 <section class="light">
   <div class="wrap">
     <div class="center"><span class="eyebrow">When you choose Premium today</span>
-      <h2>Get 3 premium bonuses <span class="red">free</span></h2>
-      <p class="lead">Extra resources included with the Premium plan, at no extra cost.</p></div>
-    <div class="bonus"><img src="assets/bonus-1.webp" alt="Bonus 1: ready-to-use Taekwondo class plans" loading="lazy">
-      <div><span class="tag">Bonus 1</span><h3>Ready-to-Use Taekwondo Class Plans</h3><p>Practice plans you can run as they are or adapt to your class.</p><div class="free">Included free with Premium</div></div></div>
-    <div class="bonus"><img src="assets/bonus-2.webp" alt="Bonus 2: kicking and padwork guide" loading="lazy">
-      <div><span class="tag">Bonus 2</span><h3>Kicking &amp; Padwork Guide</h3><p>Practical kicking and pad activities for better classes.</p><div class="free">Included free with Premium</div></div></div>
-    <div class="bonus"><img src="assets/bonus-3.webp" alt="Bonus 3: extra tools for Taekwondo coaches" loading="lazy">
-      <div><span class="tag">Bonus 3</span><h3>Extra Tools for Taekwondo Coaches</h3><p>Additional coaching resources to organize your classes.</p><div class="free">Included free with Premium</div></div></div>
+      <h2>Get 5 premium bonuses <span class="red">free</span></h2>
+      <p class="lead">The activities cover your training. These help with everything else: focus, belt tests, new families and keeping students.</p></div>
+    <div class="bonuses">
+      <article class="bonus"><img src="assets/bonus-calm-class.webp" alt="The Calm Class System book, checklist and focus game cards" loading="lazy" width="800" height="800">
+        <div class="bt"><span class="tag">Bonus 1</span><h3>The Calm Class System</h3><p>Get a noisy class back on task without raising your voice.</p>
+          <ul><li>25 quick focus games</li><li>Attention cues kids respond to</li><li>Class reset steps and checklist</li></ul><div class="free">Included free with Premium</div></div></article>
+      <article class="bonus"><img src="assets/bonus-belt-test.webp" alt="Belt Test Kit book, assessment sheet, parent notice and certificate" loading="lazy" width="800" height="800">
+        <div class="bt"><span class="tag">Bonus 2</span><h3>Belt Test Kit</h3><p>Run an organized belt test without building every form from scratch.</p>
+          <ul><li>Belt test assessment sheet</li><li>Parent notice, ready to fill in</li><li>Certificate of achievement</li></ul><div class="free">Included free with Premium</div></div></article>
+      <article class="bonus"><img src="assets/bonus-trial-class.webp" alt="Trial Class to Member Script book, class plan and follow-up messages" loading="lazy" width="800" height="800">
+        <div class="bt"><span class="tag">Bonus 3</span><h3>Trial Class to Member Script</h3><p>Know what to do and what to say when a new family walks in.</p>
+          <ul><li>Trial class plan, minute by minute</li><li>Parent conversation guide</li><li>Follow-up messages to send after class</li></ul><div class="free">Included free with Premium</div></div></article>
+      <article class="bonus"><img src="assets/bonus-little-tigers.webp" alt="Little Tigers Pack book, class plan and game cards for ages 3 to 5" loading="lazy" width="800" height="800">
+        <div class="bt"><span class="tag">Bonus 4</span><h3>Little Tigers Pack</h3><p>Short, playful games for your youngest students, ages 3 to 5.</p>
+          <ul><li>40 short games for ages 3–5</li><li>Balance, animal moves and follow the leader</li><li>Simple class plan from warm-up to cool down</li></ul><div class="free">Included free with Premium</div></div></article>
+      <article class="bonus"><img src="assets/bonus-retention.webp" alt="Keep Them Training student retention kit with 30-day challenge and certificate" loading="lazy" width="800" height="800">
+        <div class="bt"><span class="tag">Bonus 5</span><h3>Keep Them Training</h3><p>A student retention kit to motivate, celebrate and reconnect.</p>
+          <ul><li>30-day challenge and sticker charts</li><li>Student of the month certificate</li><li>Messages for students who miss class</li></ul><div class="free">Included free with Premium</div></div></article>
+    </div>
+    <div class="cta-wrap"><a class="btn" href="#offer">Get all 5 bonuses</a></div>
   </div>
 </section>
 
@@ -358,7 +374,7 @@ fbq('track','PageView');
       <div class="plan best">
         <div class="badge">★ Best value · Most popular</div>
         <div class="pname">Premium · Complete</div>
-        <h3>500 Activities + All Bonuses</h3>
+        <h3>500 Activities + 5 Bonuses</h3>
         <img class="kit" src="assets/premium-kit-250.webp" alt="Kids Taekwondo games and activities kit: drills library, printable activity sheets and coach's guide" loading="lazy" width="1000" height="1000">
         <div class="price"><span class="was">$67.00</span><span class="off">-72%</span></div>
         <div class="price"><span class="now"><sup>$</sup>18.90</span></div>
@@ -369,9 +385,12 @@ fbq('track','PageView');
           <li>Instant session builder (15–120 min)</li>
           <li>Kids, teens, beginner to advanced</li>
           <li>Digital and printable</li>
-          <li class="bonus-li"><b>BONUS</b>Ready-to-use Taekwondo class plans</li>
-          <li class="bonus-li"><b>BONUS</b>Kicking &amp; padwork guide</li>
-          <li class="bonus-li"><b>BONUS</b>Extra tools for Taekwondo coaches</li>
+          <li>Ready-to-use class plans and kicking &amp; padwork guide</li>
+          <li class="bonus-li"><b>BONUS</b>The Calm Class System</li>
+          <li class="bonus-li"><b>BONUS</b>Belt Test Kit</li>
+          <li class="bonus-li"><b>BONUS</b>Trial Class to Member Script</li>
+          <li class="bonus-li"><b>BONUS</b>Little Tigers Pack</li>
+          <li class="bonus-li"><b>BONUS</b>Keep Them Training</li>
           <li>Lifetime access · 7-day money-back guarantee</li>
         </ul>
         <a class="btn checkout" data-value="18.90" href="https://pay.hotmart.com/J107536398L?checkoutMode=10">I want the Premium package</a>
@@ -398,7 +417,7 @@ fbq('track','PageView');
     <details><summary>How will I receive the material?</summary><p>Right after your payment is confirmed you get instant digital access by email. Use it on your phone, tablet or computer.</p></details>
     <details><summary>Do I need to install an app?</summary><p>No. It works in your web browser on any device.</p></details>
     <details><summary>Is this a monthly subscription?</summary><p>No. It's a one-time payment with lifetime access.</p></details>
-    <details><summary>Which ages and levels is it for?</summary><p>Activities are marked for kids 6–8, kids 9–12, teens or all ages, and from beginner to advanced. As the instructor, you choose and adapt what fits your students.</p></details>
+    <details><summary>Which ages and levels is it for?</summary><p>Activities are marked for kids 6–8, kids 9–12, teens or all ages, and from beginner to advanced. Premium also includes the Little Tigers Pack for ages 3–5. As the instructor, you choose and adapt what fits your students.</p></details>
     <details><summary>Do I need special equipment?</summary><p>Many activities need little or no equipment; others use common dojang gear like kicking shields, pads and cones. Requirements are listed in each activity.</p></details>
     <details><summary>Can I print the activities?</summary><p>Yes. Each activity has a print option so you can take it to the dojang.</p></details>
     <details><summary>Does this replace a qualified instructor?</summary><p>No. It's a class-planning resource that supports qualified instructors. Always follow your dojang's safety rules and supervision practices.</p></details>
