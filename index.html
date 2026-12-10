@@ -107,8 +107,7 @@
   .plan li { font-size:14.5px; font-weight:600; padding-left:26px; position:relative; }
   .plan li::before { content:"✓"; position:absolute; left:0; color:var(--red); font-weight:900; }
   .plan li.bonus-li b { background:var(--red); color:#fff; font-size:10px; font-weight:900; padding:1px 6px; border-radius:4px; margin-right:6px; letter-spacing:.05em; }
-  .plan .mini { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:6px 0 16px; }
-  .plan .mini img { border-radius:12px; border:1px solid #333; }
+  .plan .kit { width:100%; height:auto; border-radius:14px; margin:6px 0 16px; }
 
   .rail { display:flex; gap:14px; overflow-x:auto; scroll-snap-type:x mandatory; padding:6px 20px 14px; margin:24px -20px 0; scrollbar-width:none; }
   .rail::-webkit-scrollbar { display:none; }
@@ -345,7 +344,7 @@ fbq('track','PageView');
         <div class="badge">★ Best value · Most popular</div>
         <div class="pname">Premium · Complete</div>
         <h3>500+ Activities + All Bonuses</h3>
-        <div class="mini"><img src="assets/app-library.webp" alt="Activity library" loading="lazy"><img src="assets/app-builder.webp" alt="Session builder" loading="lazy"></div>
+        <img class="kit" src="assets/premium-kit.webp" alt="Kids Taekwondo games and activities kit: drills library, printable activity sheets and coach's guide" loading="lazy" width="1000" height="1000">
         <div class="price"><span class="was">$67.00</span><span class="off">-72%</span></div>
         <div class="price"><span class="now"><sup>$</sup>18.90</span></div>
         <p class="once">One-time payment · Lifetime access</p>
