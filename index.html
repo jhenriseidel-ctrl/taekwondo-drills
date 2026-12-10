@@ -68,11 +68,11 @@
   .card li::before { content:"✓"; position:absolute; left:0; top:0; color:#fff; background:var(--red); width:18px; height:18px; border-radius:50%; font-size:11px; display:flex; align-items:center; justify-content:center; margin-top:2px; }
   .ico { width:44px; height:44px; border-radius:12px; background:rgba(227,38,43,.15); color:var(--red); display:flex; align-items:center; justify-content:center; font-size:22px; margin-bottom:12px; }
 
-  .benefits { display:grid; gap:10px; margin-top:24px; }
-  .benefit { display:flex; gap:14px; align-items:center; background:var(--ink2); border:1px solid var(--line); border-radius:14px; padding:14px 16px; }
-  .benefit .n { flex:none; font-family:Anton, sans-serif; font-size:26px; color:var(--red); width:34px; line-height:1; }
-  .benefit h3 { font-size:16px; font-weight:900; line-height:1.25; }
-  .benefit p { color:#a3a3a3; font-size:13px; }
+  .who { display:grid; gap:12px; margin-top:24px; }
+  .who > div { background:#fff; border:1px solid #e7e2da; border-radius:14px; padding:16px 16px 16px 50px; position:relative; }
+  .who > div::before { content:"✓"; position:absolute; left:16px; top:17px; width:22px; height:22px; border-radius:50%; background:var(--red); color:#fff; font-size:13px; font-weight:900; display:flex; align-items:center; justify-content:center; }
+  .who h3 { font-size:17px; font-weight:900; line-height:1.3; }
+  .who p { font-size:14.5px; color:#555; }
 
   .light { background:var(--paper); color:var(--ink); }
   .light .lead { color:#444; }
@@ -210,7 +210,7 @@ fbq('track','PageView');
     <p class="sub">The ready-to-use activity library and session builder that saves you hours of planning and keeps every class fresh, organized and fun — starting with your very next class.</p>
 
     <div class="vsl" id="vsl">
-      <video id="vslVideo" src="assets/vsl-3.mp4" poster="assets/vsl-poster.jpg" playsinline muted autoplay loop preload="auto"></video>
+      <video id="vslVideo" src="assets/vsl-4.mp4" poster="assets/vsl-poster.jpg" playsinline muted autoplay loop preload="auto"></video>
       <button class="unmute" id="unmute" aria-label="Click to listen">
         <span><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M3 10v4h4l5 4V6L7 10H3zm13.5 2a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg>
           <span>Your video is already playing<small>Click here to listen</small></span></span>
@@ -219,12 +219,28 @@ fbq('track','PageView');
     </div>
 
     <div class="cta-wrap">
-      <a class="btn" href="#offer">I want access now</a>
+      <a class="btn" href="#offer">See the plans</a>
       <p class="secure">🔒 Secure checkout · Instant access</p>
     </div>
   </div>
 </header>
 
+<!-- 2. Who it's for -->
+<section class="light">
+  <div class="wrap">
+    <div class="center"><span class="eyebrow">Who it's for</span>
+      <h2>Made for people who <span class="red">teach Taekwondo</span></h2>
+      <p class="lead">If you run classes for kids or teens, this was made for you.</p></div>
+    <div class="who">
+      <div><h3>Taekwondo instructors</h3><p>Who want fresh, organized classes without planning from scratch every week.</p></div>
+      <div><h3>Dojang owners</h3><p>Who want every instructor working from the same clear activities.</p></div>
+      <div><h3>Assistant and new coaches</h3><p>Who need step-by-step activities they can follow with confidence.</p></div>
+      <div><h3>Kids and teens programs</h3><p>With mixed ages and levels, from beginner to advanced.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Product carousel -->
 <section>
   <div class="wrap">
     <div class="center"><span class="eyebrow">Look inside</span><h2>A preview of what you'll receive</h2><p class="lead">Swipe to see the app.</p></div>
@@ -244,6 +260,7 @@ fbq('track','PageView');
   </div>
 </section>
 
+<!-- 4. What you get -->
 <section>
   <div class="wrap">
     <div class="center"><span class="eyebrow">What you get</span>
@@ -260,41 +277,7 @@ fbq('track','PageView');
   </div>
 </section>
 
-<section style="padding-top:0">
-  <div class="wrap">
-    <div class="center"><span class="eyebrow">Inside the library</span>
-      <h2>10 training <span class="red">modules</span></h2>
-      <p class="lead">Every part of your class covered. Start with 250+ activities, or unlock all 500 with Premium.</p></div>
-    <div class="benefits">
-      <div class="benefit"><div class="n">01</div><div><h3>Warm-Ups &amp; Fun Taekwondo Games</h3></div></div>
-      <div class="benefit"><div class="n">02</div><div><h3>Movement, Agility &amp; Coordination</h3></div></div>
-      <div class="benefit"><div class="n">03</div><div><h3>Stances, Guard &amp; Footwork</h3></div></div>
-      <div class="benefit"><div class="n">04</div><div><h3>Fundamental Kicking Drills</h3></div></div>
-      <div class="benefit"><div class="n">05</div><div><h3>Kick Combinations &amp; Pad Work</h3></div></div>
-      <div class="benefit"><div class="n">06</div><div><h3>Blocks, Hand Techniques &amp; Defense</h3></div></div>
-      <div class="benefit"><div class="n">07</div><div><h3>Poomsae &amp; Technique Development</h3></div></div>
-      <div class="benefit"><div class="n">08</div><div><h3>Kyorugi &amp; Sparring Drills</h3></div></div>
-      <div class="benefit"><div class="n">09</div><div><h3>Speed, Reaction &amp; Conditioning</h3></div></div>
-      <div class="benefit"><div class="n">10</div><div><h3>Team Games, Challenges &amp; Competition Drills</h3></div></div>
-    </div>
-    <div class="cta-wrap"><a class="btn" href="#offer">I want access now</a></div>
-  </div>
-</section>
-
-<section class="light">
-  <div class="wrap">
-    <div class="center"><span class="eyebrow">When you choose Premium today</span>
-      <h2>Get 3 premium bonuses <span class="red">free</span></h2>
-      <p class="lead">Extra resources included with the Premium plan, at no extra cost.</p></div>
-    <div class="bonus"><img src="assets/bonus-1.webp" alt="Bonus 1: ready-to-use Taekwondo class plans" loading="lazy">
-      <div><span class="tag">Bonus 1</span><h3>Ready-to-Use Taekwondo Class Plans</h3><p>Practice plans you can run as they are or adapt to your class.</p><div class="free">Included free with Premium</div></div></div>
-    <div class="bonus"><img src="assets/bonus-2.webp" alt="Bonus 2: kicking and padwork guide" loading="lazy">
-      <div><span class="tag">Bonus 2</span><h3>Kicking &amp; Padwork Guide</h3><p>Practical kicking and pad activities for better classes.</p><div class="free">Included free with Premium</div></div></div>
-    <div class="bonus"><img src="assets/bonus-3.webp" alt="Bonus 3: extra tools for Taekwondo coaches" loading="lazy">
-      <div><span class="tag">Bonus 3</span><h3>Extra Tools for Taekwondo Coaches</h3><p>Additional coaching resources to organize your classes.</p><div class="free">Included free with Premium</div></div></div>
-  </div>
-</section>
-
+<!-- 5. Testimonials -->
 <section class="stories" id="instructor-stories" aria-labelledby="stories-title">
   <div class="wrap">
     <div class="center">
@@ -317,6 +300,22 @@ fbq('track','PageView');
   </div>
 </section>
 
+<!-- 6. Bonuses -->
+<section class="light">
+  <div class="wrap">
+    <div class="center"><span class="eyebrow">When you choose Premium today</span>
+      <h2>Get 3 premium bonuses <span class="red">free</span></h2>
+      <p class="lead">Extra resources included with the Premium plan, at no extra cost.</p></div>
+    <div class="bonus"><img src="assets/bonus-1.webp" alt="Bonus 1: ready-to-use Taekwondo class plans" loading="lazy">
+      <div><span class="tag">Bonus 1</span><h3>Ready-to-Use Taekwondo Class Plans</h3><p>Practice plans you can run as they are or adapt to your class.</p><div class="free">Included free with Premium</div></div></div>
+    <div class="bonus"><img src="assets/bonus-2.webp" alt="Bonus 2: kicking and padwork guide" loading="lazy">
+      <div><span class="tag">Bonus 2</span><h3>Kicking &amp; Padwork Guide</h3><p>Practical kicking and pad activities for better classes.</p><div class="free">Included free with Premium</div></div></div>
+    <div class="bonus"><img src="assets/bonus-3.webp" alt="Bonus 3: extra tools for Taekwondo coaches" loading="lazy">
+      <div><span class="tag">Bonus 3</span><h3>Extra Tools for Taekwondo Coaches</h3><p>Additional coaching resources to organize your classes.</p><div class="free">Included free with Premium</div></div></div>
+  </div>
+</section>
+
+<!-- 7. Offer -->
 <div class="timer-sec" id="offer">
   <div class="lbl">Special offer ends in</div>
   <div class="timer"><div><b id="hh">00</b><small>Hours</small></div><div><b id="mm">00</b><small>Min</small></div><div><b id="ss">00</b><small>Sec</small></div></div>
@@ -327,21 +326,6 @@ fbq('track','PageView');
     <div class="center"><span class="eyebrow">Limited-time offer</span><h2>Choose your package</h2>
       <p class="lead">Most instructors choose Premium to unlock the complete library and all bonuses at once.</p></div>
     <div class="plans">
-      <div class="plan">
-        <div class="pname">Basic · Starter</div>
-        <h3>250+ Activities</h3>
-        <div class="price"><span class="was">$27.00</span></div>
-        <div class="price"><span class="now"><sup>$</sup>9.90</span></div>
-        <p class="once">One-time payment · Lifetime access</p>
-        <ul>
-          <li>250+ Taekwondo drills, games &amp; activities</li>
-          <li>Activities for kids and teens</li>
-          <li>Organized by category</li>
-          <li>Beginner-friendly, printable material</li>
-          <li>Lifetime access · 7-day money-back guarantee</li>
-        </ul>
-        <a class="btn ghost checkout" data-value="9.90" href="https://pay.hotmart.com/F107536170Q?checkoutMode=10">I'll take the Basic package</a>
-      </div>
       <div class="plan best">
         <div class="badge">★ Best value · Most popular</div>
         <div class="pname">Premium · Complete</div>
@@ -364,10 +348,26 @@ fbq('track','PageView');
         <a class="btn checkout" data-value="18.90" href="https://pay.hotmart.com/J107536398L?checkoutMode=10">I want the Premium package</a>
         <p class="secure">🔒 100% secure payment · Instant access</p>
       </div>
+      <div class="plan">
+        <div class="pname">Basic · Starter</div>
+        <h3>250+ Activities</h3>
+        <div class="price"><span class="was">$27.00</span></div>
+        <div class="price"><span class="now"><sup>$</sup>9.90</span></div>
+        <p class="once">One-time payment · Lifetime access</p>
+        <ul>
+          <li>250+ Taekwondo drills, games &amp; activities</li>
+          <li>Activities for kids and teens</li>
+          <li>Organized by category</li>
+          <li>Beginner-friendly, printable material</li>
+          <li>Lifetime access · 7-day money-back guarantee</li>
+        </ul>
+        <a class="btn ghost checkout" data-value="9.90" href="https://pay.hotmart.com/F107536170Q?checkoutMode=10">I'll take the Basic package</a>
+      </div>
     </div>
   </div>
 </section>
 
+<!-- 8. Guarantee and FAQ -->
 <section class="guarantee">
   <div class="wrap">
     <div class="seal"><b>7</b><small>DAYS</small></div>
@@ -388,14 +388,7 @@ fbq('track','PageView');
     <details><summary>Do I need special equipment?</summary><p>Many activities need little or no equipment; others use common dojang gear like kicking shields, pads and cones. Requirements are listed in each activity.</p></details>
     <details><summary>Can I print the activities?</summary><p>Yes. Each activity has a print option so you can take it to the dojang.</p></details>
     <details><summary>Does this replace a qualified instructor?</summary><p>No. It's a class-planning resource that supports qualified instructors. Always follow your dojang's safety rules and supervision practices.</p></details>
-  </div>
-</section>
-
-<section class="center">
-  <div class="wrap">
-    <h2>Make your next class <span class="red">the best one yet</span></h2>
-    <p class="lead">More variety, better organization and less time planning.</p>
-    <div class="cta-wrap"><a class="btn" href="#offer">I want access now</a><p class="secure">🔒 Secure checkout · Instant access</p></div>
+    <div class="cta-wrap"><a class="btn" href="#offer">I want access now</a></div>
   </div>
 </section>
 
