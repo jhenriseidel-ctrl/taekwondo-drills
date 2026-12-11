@@ -88,13 +88,6 @@
   .bonus li::before { content:"✓"; position:absolute; left:0; color:var(--red); font-weight:900; }
   .bonus .free { font-weight:900; color:#c01c21; font-size:14px; border-top:1px dashed #ddd5c9; padding-top:12px; }
 
-  .timer-sec { background:var(--red); padding:26px 0; text-align:center; }
-  .timer-sec .lbl { font-weight:900; text-transform:uppercase; letter-spacing:.12em; font-size:13px; }
-  .timer { display:flex; justify-content:center; gap:10px; margin-top:10px; }
-  .timer div { background:#0b0b0b; border-radius:12px; min-width:78px; padding:10px 8px 8px; }
-  .timer b { display:block; font-family:Anton, sans-serif; font-size:40px; font-weight:400; line-height:1; }
-  .timer small { font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.1em; color:#bbb; }
-
   .plans { display:grid; gap:34px; margin-top:28px; }
   .plan { position:relative; border-radius:20px; padding:26px 22px; background:#fff; color:var(--ink); border:1px solid #e7e2da; }
   .plan.best { background:var(--ink); color:#fff; border:3px solid var(--red); box-shadow:0 25px 60px rgba(227,38,43,.3); }
@@ -346,12 +339,7 @@ fbq('track','PageView');
 </section>
 
 <!-- 7. Offer -->
-<div class="timer-sec" id="offer">
-  <div class="lbl">Special offer ends in</div>
-  <div class="timer"><div><b id="hh">00</b><small>Hours</small></div><div><b id="mm">00</b><small>Min</small></div><div><b id="ss">00</b><small>Sec</small></div></div>
-</div>
-
-<section class="light">
+<section class="light" id="offer">
   <div class="wrap">
     <div class="center"><span class="eyebrow">Limited-time offer</span><h2>Choose your package</h2>
       <p class="lead">Most instructors choose Premium to unlock the complete library and all bonuses at once.</p></div>
@@ -438,14 +426,6 @@ fbq('track','PageView');
   document.getElementById("today").textContent =
     new Date().toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
 
-  const pad = (n) => String(n).padStart(2, "0");
-  const tick = () => {
-    const now = new Date(), end = new Date(now); end.setHours(23, 59, 59, 999);
-    let s = Math.max(0, Math.floor((end - now) / 1000));
-    hh.textContent = pad(Math.floor(s / 3600)); mm.textContent = pad(Math.floor((s % 3600) / 60)); ss.textContent = pad(s % 60);
-  };
-  tick(); setInterval(tick, 1000);
-
   // VSL: autoplay muted; first click restarts with sound (VSL-player style)
   const v = document.getElementById("vslVideo"), um = document.getElementById("unmute"), bar = document.getElementById("bar");
   um.addEventListener("click", () => {
@@ -501,7 +481,7 @@ fbq('track','PageView');
   addEventListener("scroll", () => {
     const pastHero = scrollY > innerHeight * 1.1;
     const r = offer.getBoundingClientRect();
-    const nearOffer = r.top < innerHeight && r.bottom > -1600;
+    const nearOffer = r.top < innerHeight && r.bottom > 0;
     sticky.classList.toggle("on", pastHero && !nearOffer);
   }, { passive: true });
 </script>
