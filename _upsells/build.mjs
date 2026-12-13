@@ -94,10 +94,14 @@ const U = [
 ];
 const put = (d, s) => { fs.mkdirSync(path.join(root, d), { recursive: true }); fs.writeFileSync(path.join(root, d, "index.html"), s); console.log(d, Math.round(s.length / 1024) + " KB"); };
 U.forEach((u, i) => put(`upsell-${i + 1}`, page(u)));
-put("thank-you", `${head("Thank you", "Your Taekwondo Coach Toolkit order.")}
-<body class="u1"><div class="top"><p>Taekwondo Coach Toolkit</p></div>
-<main class="ty"><h1>Thank you, Coach.</h1><p class="sub">You’re all done here. Your next step is in your inbox.</p>
-<ol><li>Look for an email from Hotmart at the address you used to buy.</li><li>Open it to access your materials. Anything you added to your order is delivered by Hotmart too.</li><li>Can’t find it? Check your spam and promotions folders, and give it a few minutes.</li></ol>
-<p>See you on the mat.</p></main>
+const APP = "https://taekwondodrillsapp.lovable.app/", PDF = "/thank-you/Taekwondo-Coach-Toolkit-Access.pdf";
+put("thank-you", `${head("Your toolkit is ready", "Open your Taekwondo Coach Toolkit.")}
+<body class="u1"><div class="top"><p><b>Thank you, Coach!</b> Your order is complete</p></div>
+<main class="ty"><h1>Your Taekwondo toolkit is ready</h1><p class="sub">Open the app and pick an activity for your next class.</p>
+<div class="ask"><a class="btn" href="${APP}" target="_blank" rel="noopener">Open my Taekwondo app</a>
+<a class="btn alt" href="${PDF}" download>Download my access PDF</a>
+<p class="small">The PDF has your app link and a quick start guide. Keep it on your phone.</p></div>
+<div class="more"><ul><li>${check}<span>Works on your phone, tablet or computer</span></li><li>${check}<span>Save the app link to your browser favorites</span></li><li>${check}<span>Hotmart also emails you the access to everything you ordered, including any extras you added</span></li></ul>
+<p class="small">No email yet? Check your spam and promotions folders.</p></div></main>
 ${foot}</body></html>
 `);
