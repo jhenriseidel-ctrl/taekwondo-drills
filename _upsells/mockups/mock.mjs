@@ -53,13 +53,17 @@ const rollout = `<div class="sheet">${head("Roll-out Plan", "One school location
 
 /* scenes: h placed at x,y with width w, rotation r, zoom k (w is the width BEFORE zoom) */
 const at = (x, y, w, r, h, z = 1, k = 1) => `<div class="at" style="left:${x}px;top:${y}px;transform:rotate(${r}deg);z-index:${z}"><div style="zoom:${k};width:${w}px">${h}</div></div>`;
-const sc = (tone, h) => (id) => `<section id="${id}" class="${tone}"><div class="bgp" style="background-image:url(${tone == "lux" ? P.poomsae : tone == "gold" ? P.belts2 : P.kick})"></div><div class="flo"></div>${h}</section>`;
+const sc = (tone, h) => (id) => `<section id="${id}" class="${tone}"><div class="bgp" style="background-image:url(${tone.startsWith("lux") ? P.poomsae : tone.startsWith("gold") ? P.belts2 : P.kick})"></div><div class="flo"></div>${h}</section>`;
 const note = (s, b, p, tone = "") => `<div class="note ${tone}"><span>${s}</span><b>${b}</b><p>${p}</p></div>`;
 const passport = cover("Taekwondo", "Progress<br>Passport", "This passport belongs to: Mia");
 const medals = `<div class="medals">${["shield", "star", "bolt"].map((n) => `<span>${ic(n, 74, "#fff")}</span>`).join("")}</div>`;
 const momChat = bub("Hi Ana! Quick update from class.") + bub("Mia earned her <b>Balance</b> stamp today. She held it the full 10 seconds.") + bub("Next goal: a 5-second side kick hold.") + bub("Thank you, Coach! She was so proud.", 0);
 const missChat = bub("Hi Ana, we missed Noah on Tuesday!") + bub("His class buddy asked about him.") + bub("See you Thursday? We start target kicks.") + bub("He was sick, but he'll be there!", 0);
 const S = {
+  // landscape heroes for phones, where YES / NO has to fit on the first screen
+  "u1-wide": sc("red wide", at(40, 60, 560, -6, passport, 2, 0.66) + at(300, 60, 890, 2, spread, 3, 0.8) + at(880, 50, 520, 5, phone("Parent update", momChat), 2, 0.52)),
+  "u2-wide": sc("gold wide", at(40, 60, 760, -5, welcome, 1, 0.6) + at(270, 40, 820, 0, tablet(six), 3, 0.78) + at(850, 60, 520, 6, phone("Follow-up", missChat), 4, 0.52)),
+  "u3-wide": sc("lux wide", at(30, 70, 560, -5, guide, 3, 0.62) + at(300, 60, 940, 0, laptop(win), 2, 0.74) + at(800, 250, 860, 4, hand, 4, 0.4)),
   "u1-hero": sc("red", at(50, 50, 560, -7, passport, 2, 0.8) + at(800, 50, 520, 6, phone("Parent update", momChat), 2, 0.66) + at(335, 400, 890, 3, spread, 3, 0.94) + at(30, 880, 460, -6, c4, 4, 0.7) + at(590, 985, 500, -2, medals, 5, 0.95)),
   "u1-passport": sc("red", at(60, 200, 890, -2, spread, 2, 1.21)),
   "u1-challenges": sc("red", at(60, 90, 460, -5, c1, 1, 1.08) + at(630, 110, 460, 4, c4, 2, 1.08) + at(350, 560, 460, -1, c7, 3, 1.08)),
@@ -97,9 +101,9 @@ const s = (method, params = {}) => new Promise((r) => { p[++id] = r; ws.send(JSO
 await s("Emulation.setDeviceMetricsOverride", { width: 1200, height: 1200, deviceScaleFactor: 1, mobile: false });
 await s("Page.enable"); await s("Page.navigate", { url: "file:///" + f.replace(/\\/g, "/") }); await sl(4000);
 // centre each scene on its own content
-await s("Runtime.evaluate", { expression: `document.querySelectorAll("section").forEach(q=>{const a=[...q.querySelectorAll(".at")],o=q.getBoundingClientRect(),b=a.map(e=>e.getBoundingClientRect());const dx=600-(Math.min(...b.map(r=>r.left))+Math.max(...b.map(r=>r.right)))/2+o.left,dy=600-(Math.min(...b.map(r=>r.top))+Math.max(...b.map(r=>r.bottom)))/2+o.top;a.forEach(e=>{e.style.left=parseFloat(e.style.left)+dx+"px";e.style.top=parseFloat(e.style.top)+dy+"px"})})` }); await sl(300);
+await s("Runtime.evaluate", { expression: `document.querySelectorAll("section").forEach(q=>{const a=[...q.querySelectorAll(".at")],o=q.getBoundingClientRect(),b=a.map(e=>e.getBoundingClientRect());const H=q.offsetHeight/2,dx=600-(Math.min(...b.map(r=>r.left))+Math.max(...b.map(r=>r.right)))/2+o.left,dy=H-(Math.min(...b.map(r=>r.top))+Math.max(...b.map(r=>r.bottom)))/2+o.top;a.forEach(e=>{e.style.left=parseFloat(e.style.left)+dx+"px";e.style.top=parseFloat(e.style.top)+dy+"px"})})` }); await sl(300);
 for (let i = 0; i < ids.length; i++) {
-  const a = await s("Page.captureScreenshot", { format: "png", captureBeyondViewport: true, clip: { x: 0, y: i * 1200, width: 1200, height: 1200, scale: 1 } });
+  const a = await s("Page.captureScreenshot", { format: "png", captureBeyondViewport: true, clip: { ...(await s("Runtime.evaluate", { returnByValue: true, expression: `(()=>{const r=document.getElementById("${ids[i]}").getBoundingClientRect();return{x:0,y:r.top+scrollY,width:1200,height:r.height}})()` })).result.value, scale: 1 } });
   fs.writeFileSync(path.join(out, ids[i] + ".png"), Buffer.from(a.data, "base64"));
 }
 fs.unlinkSync(f); c.kill(); console.log(ids.length, "shots"); process.exit(0);
