@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taekwondo Progress Passport</title>
+<meta name="description" content="Student passports, skill challenges and parent updates for your Taekwondo classes.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" type="image/webp" imagesrcset="/assets/upsell/u1-hero-sm.webp?v=31474a 680w, /assets/upsell/u1-hero.webp?v=a9dab8 1080w" imagesizes="(min-width:900px) 520px, calc(100vw - 40px)" fetchpriority="high">
+<style>
+@font-face { font-family:Anton; font-weight:400; font-display:swap; src:url(https://fonts.gstatic.com/s/anton/v27/1Ptgg87LROyAm3Kz-C8.woff2) format("woff2"); unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family:Montserrat; font-weight:500 900; font-display:swap; src:url(https://fonts.gstatic.com/s/montserrat/v31/JTUSjIg1_i6t8kCHKm459Wlhyw.woff2) format("woff2"); unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family:"Anton Fallback"; src:local("Roboto"), local("Arial"), local("Helvetica"); size-adjust:70.1%; ascent-override:167.8%; descent-override:47%; line-gap-override:0%; unicode-range:U+0000-00FF, U+2000-206F; }
+@font-face { font-family:"Montserrat Fallback"; font-weight:400 500; src:local("Roboto"), local("Arial"), local("Helvetica"); size-adjust:113.4%; ascent-override:85.4%; descent-override:22.1%; line-gap-override:0%; unicode-range:U+0000-00FF, U+2000-206F; }
+@font-face { font-family:"Montserrat Fallback"; font-weight:600 900; src:local("Roboto Bold"), local("Arial Bold"), local("Helvetica Bold"); size-adjust:110%; ascent-override:88%; descent-override:22.8%; line-gap-override:0%; unicode-range:U+0000-00FF, U+2000-206F; }
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--red:#E3262B;--red-d:#b51d21;--ink:#0b0b0b;--paper:#f6f3ee;--gold:#d6a84a;--bg:#fff;--fg:#151210;--mut:#5d564e;--line:#e4ddd2;--card:#fff;--alt:var(--paper);--acc:var(--red);--btn:var(--red);--btn-d:var(--red-d);--btnfg:#fff}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:Montserrat,"Montserrat Fallback",system-ui,sans-serif;font-weight:500;background:var(--bg);color:var(--fg);line-height:1.55;font-size:17px;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+[hidden]{display:none!important}
+.w{width:100%;max-width:620px;margin:0 auto;padding:0 20px}
+section{padding:60px 0}
+.alt{background:var(--alt)}
+h1,h2{font-family:Anton,"Anton Fallback",Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:1.08;letter-spacing:.005em;text-wrap:balance}
+h1{font-size:clamp(40px,11.4vw,60px)}
+h2{font-size:clamp(32px,8.8vw,46px);margin-bottom:18px}
+h3{font-size:18px;font-weight:800;line-height:1.3}
+p+p{margin-top:14px}
+.mut{color:var(--mut)}
+.top{background:var(--ink);color:#fff;font-size:13.5px;font-weight:600;line-height:1.35}
+.top .in{max-width:1080px;margin:0 auto;padding:11px 20px;display:flex;gap:16px;align-items:center;justify-content:space-between}
+.seq{display:flex;gap:5px;flex:none;align-items:center;font-size:12px;color:#c9c2b8;white-space:nowrap}
+.seq i{width:18px;height:4px;border-radius:4px;background:#4a4542}
+.seq i.on{background:var(--acc)}
+.seq span{margin-left:4px}
+.hero{padding:24px 0 44px}
+.hero .g{display:grid;gap:16px;max-width:620px;margin:0 auto;padding:0 20px}
+.hero .sub{font-size:18px;color:var(--mut)}
+.hero h1+.h1b{margin-top:14px}
+.h1b{font-size:21px;font-weight:800;line-height:1.3;text-wrap:balance}
+.shot{border-radius:20px;overflow:hidden;background:#0b0b0b;aspect-ratio:1;width:100%}
+.buy{text-align:center}
+.price{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:10px;margin-bottom:12px}
+.price b{font:400 46px/1 Anton,"Anton Fallback",Impact,sans-serif}
+.price span{white-space:nowrap;font-size:15px;font-weight:600;color:var(--mut)}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:66px;padding:14px 18px;border-radius:14px;background:var(--btn);color:var(--btnfg);font-weight:900;font-size:17.5px;line-height:1.22;text-align:center;text-decoration:none;text-wrap:balance;box-shadow:0 5px 0 var(--btn-d);transition:transform .15s,box-shadow .15s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--btn-d)}
+@media(hover:hover){.btn:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--btn-d)}}
+.small{font-size:14px;color:var(--mut);margin-top:16px;font-weight:600}
+.pic{border-radius:18px;width:100%;margin:0 0 26px;background:#ddd}
+.car{position:relative;max-width:1080px;margin:0 auto}
+.trk{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 20px 10px;scrollbar-width:none;overscroll-behavior-x:contain}
+.trk::-webkit-scrollbar{display:none}
+.trk figure{flex:0 0 min(82vw,440px);scroll-snap-align:center}
+.trk button{display:block;width:100%;border-radius:18px;overflow:hidden;background:#0b0b0b;aspect-ratio:1;position:relative;cursor:zoom-in}
+.trk img{width:100%;height:100%;object-fit:cover}
+.trk .zm{position:absolute;right:12px;bottom:12px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.94);display:grid;place-items:center;color:#111}
+figcaption{padding:12px 4px 0;font-size:15.5px;line-height:1.4;font-weight:600}
+figcaption b{display:block;font-size:17px;font-weight:800}
+figcaption span{color:var(--mut)}
+.nav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:16px;font-weight:700;font-size:15px}
+.nav button{width:50px;height:50px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;transition:opacity .2s}
+.nav button:disabled{opacity:.28;cursor:default}
+.nav output{min-width:52px;text-align:center;font-variant-numeric:tabular-nums}
+dialog{margin:auto;border:0;padding:0;background:none;width:min(96vw,92dvh);max-width:none;max-height:none;overflow:visible}
+dialog::backdrop{background:rgba(0,0,0,.9)}
+dialog .zw{overflow:auto;border-radius:14px;aspect-ratio:1;max-height:92dvh;background:#0b0b0b;cursor:zoom-in}
+dialog .zw img{width:100%;max-width:none}
+dialog .zw.big{cursor:zoom-out}
+dialog .zw.big img{width:200%}
+dialog .cl{position:absolute;right:8px;top:-54px;width:46px;height:46px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center}
+.inc{list-style:none;display:grid}
+.inc li{display:grid;grid-template-columns:46px 1fr;gap:16px;padding:18px 0;border-top:1px solid var(--line)}
+.inc li:last-child{border-bottom:1px solid var(--line)}
+.ico{width:46px;height:46px;border-radius:12px;background:var(--acc);color:#fff;display:grid;place-items:center}
+.inc p{font-size:16px;color:var(--mut);margin-top:2px}
+.ben{list-style:none;display:grid;gap:12px;margin-top:30px;font-weight:700;font-size:16.5px;line-height:1.35}
+.ben li{display:grid;grid-template-columns:24px 1fr;gap:12px}
+.ben svg{color:var(--acc);margin-top:-1px}
+.offer{scroll-margin-top:12px}
+.box{background:var(--card);border:2px solid var(--fg);border-radius:24px;overflow:hidden;color:var(--fg)}
+.box .bd{padding:26px 20px 28px}
+.box h2{font-size:clamp(30px,8.2vw,42px);text-align:center}
+.sum{list-style:none;display:grid;gap:9px;font-size:16px;font-weight:600;line-height:1.35;margin:0 0 24px}
+.sum li{display:grid;grid-template-columns:20px 1fr;gap:10px}
+.sum svg{color:var(--acc)}
+.box .price b{font-size:64px}
+#decide{scroll-margin-top:16px;border-radius:16px}
+.decline{display:block;text-align:center;margin-top:20px;padding:10px;font-weight:700;font-size:16px;text-underline-offset:4px;text-decoration:underline}
+.pulse{animation:pu 1.1s ease-out 1}
+@keyframes pu{0%,60%{box-shadow:0 0 0 8px color-mix(in srgb,var(--acc) 45%,transparent)}100%{box-shadow:0 0 0 22px transparent}}
+#hotmart-sales-funnel{min-height:180px}
+#hotmart-sales-funnel iframe{width:100%!important;max-width:100%;border:0;display:block}
+.lead{text-align:center;font-weight:700;margin-bottom:14px}
+.gua{display:grid;grid-template-columns:84px 1fr;gap:18px;align-items:center;margin-bottom:44px}
+.seal{width:84px;height:84px;border-radius:50%;border:4px double var(--acc);display:grid;place-content:center;text-align:center;font:400 34px/1 Anton,"Anton Fallback",sans-serif;color:var(--acc)}
+.seal small{display:block;font:800 11px/1.2 Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.gua p{font-size:16px;color:var(--mut);margin-top:4px}
+details{border-top:1px solid var(--line)}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:18px 34px 18px 0;font-weight:800;font-size:17px;line-height:1.35;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:6px;top:24px;width:10px;height:10px;border-right:3px solid var(--acc);border-bottom:3px solid var(--acc);transform:rotate(45deg);transition:transform .2s}
+details[open] summary::after{transform:rotate(-135deg);top:28px}
+details p{padding:0 0 20px;color:var(--mut);font-size:16.5px}
+footer{background:var(--ink);color:#a9a29a;font-size:13px;padding:34px 0 120px}
+.stk{position:fixed;left:0;right:0;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 94%,transparent);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .3s;z-index:5}
+.stk.on{transform:none}
+.stk .btn{min-height:54px;font-size:16.5px;box-shadow:none}
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+.u1 .hero{background:var(--red);color:#fff}
+.u1 .hero .sub,.u1 .hero .price span,.u1 .hero .small{color:#fff}
+.u1 .hero .btn{background:#0b0b0b;box-shadow:0 5px 0 #5f0d10}
+.u1 .quote{font-size:19px;font-weight:700;line-height:1.45;border-left:5px solid var(--red);padding-left:18px;margin:22px 0}
+.use{list-style:none;display:grid;gap:30px;margin-top:26px}
+.use li{display:grid;grid-template-columns:84px 1fr;gap:18px;align-items:center}
+.stmp{width:84px;height:84px;border-radius:50%;border:5px double var(--red);color:var(--red);display:grid;place-items:center;transform:rotate(var(--r,-8deg))}
+.js .use .in .stmp{animation:st .45s .2s cubic-bezier(.3,1.5,.6,1) both}
+@keyframes st{from{opacity:0;transform:scale(1.9) rotate(12deg)}}
+.use p{font-size:16px;color:var(--mut);margin-top:3px}
+.u2{--bg:#fffdf8;--alt:#f6efe1;--line:#e6dac0;--acc:#9a6f1c}
+.u2 .top{--acc:var(--gold)}
+.u2 .ico{background:#151110;color:var(--gold)}
+.u2 .hero{background:#151110;color:#fff;border-bottom:5px solid var(--gold)}
+.u2 .hero .sub,.u2 .hero .price span,.u2 .hero .small{color:#d8cfc2}
+.u2 .hero .price b{color:#e8c677}
+.sit{list-style:none;display:grid;margin-top:24px}
+.sit li{padding:18px 0;border-top:1px solid var(--line)}
+.sit p{font-size:16px;color:var(--mut);margin-top:3px}
+.path{list-style:none;margin:28px 0 0;position:relative}
+.path li{position:relative;padding:0 0 30px 68px}
+.path li::before{content:"";position:absolute;left:23px;top:24px;bottom:-24px;width:4px;background:var(--gold)}
+.path li:last-child{padding-bottom:0}
+.path li:last-child::before{display:none}
+.path u{position:absolute;left:0;top:0;width:50px;height:50px;border-radius:50%;background:#151110;border:3px solid var(--gold);color:#e8c677;display:grid;place-items:center;text-decoration:none;font:400 22px/1 Anton,"Anton Fallback",sans-serif}
+.path li:last-child u{background:var(--red);color:#fff}
+.path h3{padding-top:12px}
+.path p{font-size:16px;color:var(--mut);margin-top:4px}
+.u3{--bg:#0b0909;--fg:#f7f2ea;--mut:#bdb3a6;--line:#352b22;--card:#141010;--alt:#140d0d;--acc:var(--gold);--btn:linear-gradient(100deg,#c08f35,#f0d491 50%,#c08f35);--btn-d:#6d4f18;--btnfg:#170f05}
+.u3 .top{border-bottom:1px solid #3a2d17}
+.u3 h1{font-size:clamp(36px,10vw,54px)}
+.u3 h2,.u3 .price b{background:linear-gradient(100deg,#d6a84a,#f5e0a9 55%,#d6a84a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.u3 .hero{background:radial-gradient(90% 60% at 50% 40%,#4b0d10,transparent 75%),#0b0909}
+.u3 .ico{background:none;border:1.5px solid #8a6a2c;color:var(--gold)}
+.u3 .box{border-color:#8a6a2c}
+.u3 .shot,.u3 .trk button{border:1px solid #3a2d17}
+.u3 footer{border-top:1px solid #352b22}
+.msg{margin:26px 0;background:#1a1313;border:1px solid var(--line);border-radius:22px;padding:20px 18px}
+.msg time{display:block;text-align:center;font-size:13px;font-weight:700;color:var(--mut);margin-bottom:14px}
+.msg p{background:#2b2222;border-radius:18px 18px 18px 5px;padding:11px 16px;font-weight:600;font-size:16px;line-height:1.35;width:fit-content;max-width:88%;margin:0 0 8px}
+.msg p.me{background:#7c1519;border-radius:18px 18px 5px 18px;margin-left:auto}
+.cmp{display:grid;gap:14px;margin-top:28px}
+.cmp>div{border:1px solid var(--line);border-radius:18px;padding:20px}
+.cmp>div.yes{border-color:#b98b3a;background:#1b1310}
+.cmp ul{list-style:none;display:grid;gap:10px;margin-top:12px;font-size:16px;line-height:1.4;color:var(--mut)}
+.cmp li{display:grid;grid-template-columns:20px 1fr;gap:10px}
+.cmp .yes li{color:var(--fg)}
+.cmp .yes svg{color:var(--gold)}
+.plan{list-style:none;counter-reset:p;display:grid;gap:24px;margin-top:26px}
+.plan li{counter-increment:p;display:grid;grid-template-columns:44px 1fr;gap:14px}
+.plan li::before{content:counter(p);font:400 46px/.95 Anton,"Anton Fallback",sans-serif;color:var(--gold)}
+.plan p{font-size:16px;color:var(--mut);margin-top:3px}
+.soft{border-left:3px solid #7c1519;padding-left:16px;margin-top:30px;font-size:16px;color:var(--mut)}
+.ty{min-height:70vh;display:grid;align-content:center}
+.ty ol{margin:24px 0 0 22px;display:grid;gap:12px}
+@media(min-width:900px){
+body{font-size:18px}
+section{padding:84px 0}
+.hero{padding:56px 0 72px}
+.hero .g{max-width:1120px;grid-template-columns:1.02fr 1fr;grid-template-areas:"t s" "b s";column-gap:56px;grid-template-rows:1fr auto;align-items:end}
+.hero .t{grid-area:t}.hero .shot{grid-area:s;align-self:center}.hero .buy{grid-area:b;align-self:start;text-align:left}
+.hero .price{justify-content:flex-start}
+.trk{padding-inline:24px;gap:20px}
+.trk figure{flex-basis:360px;scroll-snap-align:start}
+.u3 .cmp{grid-template-columns:1fr 1fr}
+.box .bd{padding:32px 44px 36px}
+.stk{display:none}
+footer{padding-bottom:40px}
+dialog .cl{right:-56px;top:0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
+</style>
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body class="u1" data-product="Taekwondo Progress Passport" data-value="15">
+<div class="top"><div class="in"><p>One optional add-on before you go</p><div class="seq" role="img" aria-label="Optional offer 1 of 3"><i class="on"></i><i class=""></i><i class=""></i><span>1 of 3</span></div></div></div>
+<main>
+<section class="hero"><div class="g">
+<div class="t"><h1>“Coach, how did I do today?”</h1><p class="h1b">Give your students an answer they can take home.</p><p class="sub" style="margin-top:14px">Turn every Taekwondo class into visible progress with ready-to-use student passports, skill challenges and parent updates.</p></div>
+<img class="shot" src="/assets/upsell/u1-hero.webp?v=a9dab8" srcset="/assets/upsell/u1-hero-sm.webp?v=31474a 680w, /assets/upsell/u1-hero.webp?v=a9dab8 1080w" sizes="(min-width:900px) 520px, calc(100vw - 40px)" width="1080" height="1080" alt="Taekwondo Progress Passport with skill stamps, a challenge card and a parent update on a phone" fetchpriority="high">
+<div class="buy"><p class="price"><b>$15</b><span>one-time payment</span></p><a class="btn" href="#decide">YES! ADD MY PROGRESS PASSPORT FOR $15</a><p class="small">Digital files. 7-day guarantee.</p></div>
+</div></section>
+<section class="prob"><div class="w"><img class="pic rv" src="/assets/upsell/photo-class.webp?v=bfe57d" width="660" height="495" alt="Instructor smiling at two young students after class" loading="lazy" decoding="async">
+<div class="rv"><h2>You saw it. Did they?</h2>
+<p>Class ends. Shoes go on. One kid hangs back and asks if he’s getting better.</p>
+<p>He is. His guard stayed up the whole round, and last month it didn’t. You tell him “good job, buddy,” and the next class is already lining up.</p>
+<p class="quote">In the car, mom asks how it went. He says “good.”</p>
+<p>She watched him kick pads for 45 minutes. She didn’t see what changed, because nobody showed her. And the next belt test could be months away.</p>
+<p><strong>The Progress Passport fills the weeks in between.</strong> The skill gets a stamp, the next goal gets written down, and it all goes home in the kid’s bag.</p></div></div></section>
+<section class="alt"><div class="w rv"><h2>Take a look inside</h2><p class="mut" style="margin-bottom:22px">Sample pages. Tap any of them to zoom in.</p></div>
+<div class="car"><div class="trk" tabindex="0" role="group" aria-label="Sample pages">
+<figure><button type="button" data-big="/assets/upsell/u1-passport.webp?v=27d55e" aria-label="Zoom in: The student passport"><img src="/assets/upsell/u1-passport-sm.webp?v=cacb6b" width="680" height="680" alt="The student passport sample" loading="lazy" decoding="async"><span class="zm"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5M8 11h6M11 8v6"/></svg></span></button><figcaption><b>The student passport</b><span>Current belt, next goal, coach’s note and skill stamps.</span></figcaption></figure>
+<figure><button type="button" data-big="/assets/upsell/u1-challenges.webp?v=e16e65" aria-label="Zoom in: Skill challenges"><img src="/assets/upsell/u1-challenges-sm.webp?v=71ee10" width="680" height="680" alt="Skill challenges sample" loading="lazy" decoding="async"><span class="zm"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5M8 11h6M11 8v6"/></svg></span></button><figcaption><b>Skill challenges</b><span>Small, clear targets you can check during class.</span></figcaption></figure>
+<figure><button type="button" data-big="/assets/upsell/u1-tracker.webp?v=6e9d88" aria-label="Zoom in: Whole-class tracker"><img src="/assets/upsell/u1-tracker-sm.webp?v=106dad" width="680" height="680" alt="Whole-class tracker sample" loading="lazy" decoding="async"><span class="zm"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5M8 11h6M11 8v6"/></svg></span></button><figcaption><b>Whole-class tracker</b><span>See who’s ready and who needs another week.</span></figcaption></figure>
+<figure><button type="button" data-big="/assets/upsell/u1-messages.webp?v=d82920" aria-label="Zoom in: Parent updates"><img src="/assets/upsell/u1-messages-sm.webp?v=00a306" width="680" height="680" alt="Parent updates sample" loading="lazy" decoding="async"><span class="zm"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5M8 11h6M11 8v6"/></svg></span></button><figcaption><b>Parent updates</b><span>Fill in the name and the skill, then send.</span></figcaption></figure>
+<figure><button type="button" data-big="/assets/upsell/u1-goals.webp?v=576d60" aria-label="Zoom in: Student goals"><img src="/assets/upsell/u1-goals-sm.webp?v=247222" width="680" height="680" alt="Student goals sample" loading="lazy" decoding="async"><span class="zm"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5M8 11h6M11 8v6"/></svg></span></button><figcaption><b>Student goals</b><span>One thing to work on until the next stamp.</span></figcaption></figure>
+</div><div class="nav"><button type="button" id="pv" aria-label="Previous"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><output>1 / 5</output><button type="button" id="nx" aria-label="Next"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div></div></section>
+<section><div class="w"><h2 class="rv">What you’re adding</h2><ul class="inc">
+<li class="rv"><span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3h10v6M7 17H4V9h16v8h-3"/><path d="M7 14h10v7H7z"/></svg></span><div><h3>Printable Student Progress Passports</h3><p>Print them and hand them out at your next class.</p></div></li>
+<li class="rv"><span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 20 1-5L16 4l4 4L9 19z"/></svg></span><div><h3>Editable Student Progress Passports</h3><p>Change the skills, belts and wording to match how you teach.</p></div></li>
+<li class="rv"><span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg></span><div><h3>12 Taekwondo Skill Challenges</h3><p>Give kids something specific to earn between belt tests.</p></div></li>
+<li class="rv"><span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.1M4 12h.1M4 18h.1"/></svg></span><div><h3>Whole-Class Progress Tracker</h3><p>Every student’s progress in one place, so nobody gets overlooked.</p></div></li>
+<li class="rv"><span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg></span><div><h3>12 Customizable Parent Update Messages</h3><p>Tell parents what their child achieved without starting from a blank screen.</p></div></li>
+<li class="rv"><span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V4h12l-3 4 3 4H6"/></svg></span><div><h3>Customizable Student Goals</h3><p>Each kid knows what to practice next.</p></div></li>
+<li class="rv"><span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.500 8 8 9 4.500-1 8-4 8-9V6z"/></svg></span><div><h3>School Name Personalization</h3><p>Put your school’s name on the passport they carry home.</p></div></li>
+</ul></div></section>
+<section class="alt"><div class="w"><h2 class="rv">How it fits into your next class</h2><ol class="use">
+<li class="rv"><span class="stmp" style="--r:-8deg"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg></span><div><h3>Pick one challenge</h3><p>Say “both hands up for the whole round.” The kids know exactly what you’re looking for.</p></div></li>
+<li class="rv"><span class="stmp" style="--r:6deg"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.700 5.800 6.300.8-4.600 4.400 1.200 6.300L12 17.200l-5.600 3.100 1.200-6.300L3 9.600l6.300-.8z"/></svg></span><div><h3>Stamp the passport</h3><p>When a student gets it, mark it on the spot. A sticker or your initials work too.</p></div></li>
+<li class="rv"><span class="stmp" style="--r:-4deg"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg></span><div><h3>Send the update</h3><p>Open a message, add the name and the skill, and let mom or dad know.</p></div></li></ol><ul class="ben rv"><li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-11"/></svg><span>Make student progress visible</span></li><li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-11"/></svg><span>Give kids new goals to work toward</span></li><li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-11"/></svg><span>Help parents understand their child’s development</span></li><li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-11"/></svg><span>Organize achievements in one place</span></li><li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-11"/></svg><span>Make student feedback easier</span></li><li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-11"/></svg><span>Reinforce motivation between belt tests</span></li></ul></div></section>
+<section class="offer"><div class="w"><div class="box"><img src="/assets/upsell/u1-hero.webp?v=a9dab8" srcset="/assets/upsell/u1-hero-sm.webp?v=31474a 680w, /assets/upsell/u1-hero.webp?v=a9dab8 1080w" sizes="(min-width:660px) 576px, calc(100vw - 44px)" width="1080" height="1080" alt="" loading="lazy" decoding="async"><div class="bd">
+<h2>Taekwondo Progress Passport</h2>
+<ul class="sum"><li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-11"/></svg><span>Printable and editable student passports</span></li><li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-11"/></svg><span>12 skill challenges</span></li><li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-11"/></svg><span>Whole-class progress tracker</span></li><li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-11"/></svg><span>12 parent update messages</span></li><li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-11"/></svg><span>Customizable student goals</span></li><li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-11"/></svg><span>Your school name on the materials</span></li></ul>
+<p class="price"><b>$15</b><span>USD, one-time payment</span></p>
+<div id="decide">
+<div id="fallback"><a class="btn" data-pay href="https://pay.hotmart.com/E108913952I">YES! ADD MY PROGRESS PASSPORT FOR $15</a><p class="small" style="text-align:center">Opens Hotmart's secure checkout.</p><a class="decline" data-next href="/upsell-2">No thanks, I’ll continue without the Progress Passport.</a></div>
+<div id="funnel" hidden><p class="lead">Add the Progress Passport to your order?</p>
+<!-- HOTMART - Sales Funnel Widget -->
+<!--- sales funnel container --->
+<div id="hotmart-sales-funnel"></div>
+<p class="small" id="slow" hidden>Buttons not showing? Refresh this page to load them again.</p></div>
+</div>
+</div></div></div></section>
+<section class="alt"><div class="w"><div class="gua rv"><div class="seal">7<small>days</small></div><div><h3>7-day guarantee</h3><p>Use it in your next few classes. If it isn’t right for your students, ask Hotmart for a refund within 7 days of your purchase.</p></div></div>
+<h2>Quick questions</h2>
+<details><summary>Didn’t I just buy something like this?</summary><p>What you just ordered helps you decide what to teach. The Passport is for after the drill: it shows each student, and their parents, what improved.</p></details>
+<details><summary>Will it work with my belt system?</summary><p>Yes. Belts, skills and goals can be changed, so you can follow the order your own school uses.</p></details>
+<details><summary>How do I get it?</summary><p>Hotmart emails your access details once the payment is confirmed. Everything is digital, so nothing ships to your door.</p></details>
+<details><summary>Do I need a special printer or app?</summary><p>No. A regular printer is enough for the passports. The editable files are easiest to change on a computer.</p></details>
+<details><summary>How does the payment work?</summary><p>It is one payment of US$15. No subscription and no renewals. You confirm it with Hotmart, the same platform that handles the rest of your order. Depending on your country, Hotmart may show the total in your currency and add local taxes.</p></details>
+</div></section>
+</main>
+<footer><div class="w"><p>This is an independent coaching and class-planning resource. It does not replace qualified Taekwondo instruction, dojang safety rules or appropriate supervision.</p><p>© 2026 Taekwondo Coach Toolkit. All rights reserved.</p></div></footer>
+<div class="stk"><a class="btn" href="#decide">Add the Passport for $15</a></div>
+<dialog aria-label="Sample page, enlarged"><div class="zw"><img src="data:," alt=""></div><button type="button" class="cl" aria-label="Close"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></dialog>
+<script>
+(function(){var t=window.UPSELL_TRACK=/^(utm_|fb|gclid|gbraid|wbraid|ttclid|_ga|_gl|src$|sck$|xcod|_vercel|x-vercel|checkoutMode|ref$|ad|campaign|placement)/i,q=new URLSearchParams(location.search),w=q.get("widget"),l=false;
+q.forEach(function(v,k){if(k!="widget"&&!t.test(k))l=true});if(w!==null)l=w=="1";window.UPSELL_LIVE=l;
+var f=document.getElementById("fallback"),b=document.getElementById("funnel");if(l){f.remove();b.hidden=false}else{b.remove()}})();
+</script>
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('set','autoConfig',false,'1028690856799275');fbq('init','1028690856799275');
+</script>
+<script>
+(function () {
+  var D = document, $ = function (s) { return D.querySelector(s); }, all = function (s) { return [].slice.call(D.querySelectorAll(s)); };
+  var B = D.body.dataset, live = window.UPSELL_LIVE, q = new URLSearchParams(location.search);
+  var ev = function (n) { if (window.fbq && B.product) fbq("trackCustom", n, { content_name: B.product, value: +B.value, currency: "USD" }); };
+  ev("UpsellView");
+
+  // Links: the checkout gets only campaign parameters, the next step of the preview keeps the whole query string.
+  all("a[data-pay]").forEach(function (a) {
+    var u = new URL(a.href);
+    q.forEach(function (v, k) { if (window.UPSELL_TRACK.test(k)) u.searchParams.set(k, v); });
+    a.href = u; a.addEventListener("click", function () { ev("UpsellAccept"); });
+  });
+  all("a[data-next]").forEach(function (a) { a.href = a.getAttribute("href") + location.search; a.addEventListener("click", function () { ev("UpsellDecline"); }); });
+
+  // Every call to action leads to the one place where the answer counts.
+  var decide = $("#decide");
+  all('a[href="#decide"]').forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      e.preventDefault(); ev("UpsellCTA");
+      decide.scrollIntoView({ block: "center" });
+      setTimeout(function () { decide.classList.remove("pulse"); void decide.offsetWidth; decide.classList.add("pulse"); }, 650);
+    });
+  });
+
+  // In the funnel the YES / NO buttons are Hotmart's. If they never answer, say what to do; never offer a way out that skips the funnel.
+  if (live && decide) {
+    var ok = false;
+    addEventListener("message", function (e) { if (/(^|\.)hotmart\.com$/.test((function () { try { return new URL(e.origin).hostname; } catch (_) { return ""; } })())) ok = true; });
+    setTimeout(function () { if (!ok) $("#slow").hidden = false; }, 12000);
+  }
+
+  // Carousel
+  var t = $(".trk");
+  if (t) {
+    var f = all(".trk figure"), n = $(".nav output"), pv = $("#pv"), nx = $("#nx"), tick;
+    var step = function () { return f[1].offsetLeft - f[0].offsetLeft; };
+    var at = function () { return t.scrollLeft + t.clientWidth >= t.scrollWidth - 4 ? f.length - 1 : Math.round(t.scrollLeft / step()); };
+    var show = function () { var i = at(); n.textContent = i + 1 + " / " + f.length; pv.disabled = t.scrollLeft < 8; nx.disabled = i == f.length - 1; };
+    pv.onclick = function () { t.scrollBy({ left: -step(), behavior: "smooth" }); };
+    nx.onclick = function () { t.scrollBy({ left: step(), behavior: "smooth" }); };
+    t.addEventListener("scroll", function () { clearTimeout(tick); tick = setTimeout(show, 60); }, { passive: true });
+    addEventListener("resize", show); show();
+
+    var d = $("dialog"), zw = $(".zw"), zi = $(".zw img");
+    all(".trk button").forEach(function (b) {
+      b.onclick = function () { zw.classList.remove("big"); zi.src = b.dataset.big; zi.alt = b.querySelector("img").alt; d.showModal(); };
+    });
+    zw.onclick = function () { zw.classList.toggle("big"); if (zw.classList.contains("big")) { zw.scrollLeft = zw.clientWidth / 2; zw.scrollTop = zw.clientHeight / 4; } };
+    d.onclick = function (e) { if (e.target == d || e.target.closest(".cl")) d.close(); };
+  }
+
+  // Reveal on scroll + sticky button
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -8% 0px" });
+    all(".rv").forEach(function (e) { io.observe(e); });
+    var s = $(".stk");
+    if (s) {
+      var hb = false, of = false, put = function () { s.classList.toggle("on", hb && !of); s.inert = !(hb && !of); };
+      new IntersectionObserver(function (e) { hb = !e[0].isIntersecting && e[0].boundingClientRect.top < 0; put(); }).observe($(".hero .buy"));
+      new IntersectionObserver(function (e) { of = e[0].isIntersecting || e[0].boundingClientRect.top < 0; put(); }).observe($(".offer")); put();
+    }
+  } else all(".rv").forEach(function (e) { e.classList.add("in"); });
+})();
+</script>
+<!--- script load and setup --->
+<script src="https://checkout.hotmart.com/lib/hotmart-checkout-elements.js"></script>
+<script>
+checkoutElements.init('salesFunnel').mount('#hotmart-sales-funnel')
+</script>
+<!-- HOTMART - Sales Funnel Widget -->
+</body>
+</html>
