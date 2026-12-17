@@ -48,15 +48,22 @@ const page = (u) => { const sm = `${img(u.k + "-wide-sm")} 680w, ${img(u.k + "-w
 <body class="${u.k}">
 <div class="top"><p>${u.bar}</p></div>
 <main>
-<h1>${u.h1}</h1>
-<picture class="shot"><source media="(min-width:900px)" srcset="${lg}" width="1080" height="1080"><img src="${img(u.k + "-wide")}" srcset="${sm}" sizes="calc(100vw - 32px)" width="1080" height="558" alt="${u.alt}" fetchpriority="high"></picture>
-<div class="ask">
-<div class="price"><h2>${u.add}</h2><p><b>$${u.price}</b> one-time payment</p></div>
+<div class="hd"><h1>${u.h1}</h1><p class="sub">${u.sub}</p></div>
+<div class="shot"><picture><source media="(min-width:900px)" srcset="${lg}" width="1080" height="1080"><img src="${img(u.k + "-wide")}" srcset="${sm}" sizes="calc(100vw - 32px)" width="1080" height="558" alt="${u.alt}" fetchpriority="high"></picture>${u.tag ? `<p class="tag"><b>${u.tag[0]}</b>${u.tag[1]}</p>` : ""}</div>
+<div class="ask" id="yes">
+<div class="price"><h2>${u.add}</h2><p class="amt"><b>$${u.price}</b><span>one time<br>yours to keep</span></p><p class="math">${u.math}</p></div>
+<p class="go"><i></i>Tap YES to add it to your order<i></i></p>
 ${WIDGET}
 </div>
 <div class="more">
-<p class="sub">${u.sub}</p>
-<ul>${u.list.map((b) => `<li>${check}<span>${b}</span></li>`).join("")}</ul>
+<div class="vs">
+<div class="off"><h3>${u.vs[0]}</h3>${u.vs[1].map((x) => `<p>${x}</p>`).join("")}</div>
+<div class="on"><h3>${u.vs[2]}</h3>${u.vs[3].map((x) => `<p>${x}</p>`).join("")}</div>
+</div>
+<h3 class="get">Say YES and you get all of this</h3>
+<ul>${u.list.map(([t, d]) => `<li>${check}<span><b>${t}</b>${d}</span></li>`).join("")}</ul>
+<p class="deal">${u.deal}</p>
+<a class="up" href="#yes"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7"/></svg>Take me to the YES button</a>
 <p class="small">${u.small}</p>
 </div>
 </main>
@@ -66,29 +73,36 @@ ${pixel(u)}
 </html>
 `; };
 
+// Honest offers only: no invented discounts, deadlines or testimonials. The math lines are plain division of the price.
 const U = [
 {
-  k: "u1", name: "Taekwondo Progress Passport", price: "15", bar: "<b>Wait, Coach!</b> Add this before you go",
-  h1: "“Coach, how did I do today?”", sub: "Give your students an answer they can take home: a passport that shows what they earned and what comes next.",
+  k: "u1", name: "Taekwondo Progress Passport", price: "15", bar: "<b>Wait, Coach!</b> One thing your students will love",
+  h1: "“Mom, look what I <em>earned</em> today!”", sub: "End every class with a kid running to the car to show off a new stamp.",
   alt: "Taekwondo Progress Passport with skill stamps, a challenge card and a parent update on a phone",
-  add: "Add the Progress Passport",
-  list: ["Student Progress Passports, printable and editable", "12 Taekwondo skill challenges", "Whole-class progress tracker", "12 parent update messages", "Customizable student goals", "Your school’s name on it"],
-  small: "Works with any belt system. Digital files. 7-day guarantee.",
+  add: "Add the Progress Passport", tag: ["50¢", "per student*"], math: "Print it for a class of 30 and it costs you <b>50¢ per student</b>.",
+  vs: ["The ride home today", ["“How was class?”", "“Good.”"], "The ride home with the Passport", ["“How was class?”", "“I got my BALANCE stamp! Next one is Quick Feet!”"]],
+  list: [["Student Progress Passports", "Printable, editable, ready to stamp"], ["12 skill challenges", "Always a next stamp to chase"], ["Whole-class progress tracker", "See who earned what at a glance"], ["12 parent update messages", "Copy, add the name, send"], ["Customizable student goals", "Every kid knows what to work on"], ["Your school’s name on it", "Parents see your school, not ours"]],
+  deal: "They go home proud. Parents see the progress. You look like the most organized coach in town.",
+  small: "*$15 ÷ 30 students. Works with any belt system. Digital files you print yourself. 7-day guarantee.",
 },
 {
-  k: "u2", name: "The First 6 Weeks of Taekwondo", price: "39.90", bar: "<b>One more, Coach:</b> for the next kid who walks in",
-  h1: "What happens after a new student’s first class?", sub: "Give every beginner a clear path, from their first day on the mat to their first progress review.",
+  k: "u2", name: "The First 6 Weeks of Taekwondo", price: "39.90", bar: "<b>One more, Coach:</b> keep the kids you sign up",
+  h1: "He loved his first class. Then he <em>never came back.</em>", sub: "Have the next six weeks ready before the next new kid walks in.",
   alt: "The First 6 Weeks program: six-week plan on a tablet, welcome checklist, progress review and follow-up messages",
-  add: "Add The First 6 Weeks of Taekwondo",
-  list: ["First lesson outline", "Editable 6-week calendar", "New student welcome resources", "Attendance follow-up messages", "First progress review template", "Six-week onboarding framework"],
-  small: "Adapt it to your schedule and belt system. Digital files. 7-day guarantee.",
+  add: "Add The First 6 Weeks", tag: ["6 weeks", "already planned"], math: "Pay once. Use it for <b>every new student</b> you ever sign up.",
+  vs: ["A new kid, no plan", ["Great first class.", "Misses Tuesday. Nobody calls.", "Gone."], "A new kid, with the plan", ["Great first class.", "“We missed Noah on Tuesday! See you Thursday?”", "He’s back on the mat."]],
+  list: [["First lesson outline", "Walk into day one with a plan"], ["Editable 6-week calendar", "Know what every week is for"], ["New student welcome resources", "Kids and parents feel at home"], ["Attendance follow-up messages", "Copy and send when someone misses"], ["First progress review template", "Show parents what changed"], ["Six-week onboarding framework", "The same strong start for everyone"]],
+  deal: "Think about what one student pays you in a month. Keep just one who would have left, and this can pay for itself.",
+  small: "Adapt it to your schedule and belt system. Digital files. Results depend on your school. 7-day guarantee.",
 },
 {
   k: "u3", name: "Taekwondo School Edition", price: "97", bar: "<b>Last one:</b> for schools with a teaching team",
-  h1: "What happens to your classes when you’re not there?", sub: "Give your instructors one shared set of resources for student progress, class routines and handovers.",
+  h1: "Take the night off. Class still runs <em>your way.</em>", sub: "One shared playbook for every instructor on your team.",
   alt: "Taekwondo School Edition resource package on a laptop with the implementation guide, progress record and handover template",
-  add: "Upgrade to School Edition",
-  list: ["School Edition resource package", "Editable materials with your school’s brand", "Student progress resources", "Instructor handover templates", "Shared coaching routine templates", "Practical implementation guide", "License for all instructors at one location"],
+  add: "Upgrade to School Edition", tag: ["1 license", "your whole team"], math: "Covers every instructor at one location. Team of 4? <b>About $24 each</b>.",
+  vs: ["Your night off today", ["“Coach, where did we stop?”", "“Who’s ready for the next skill?”", "Your phone never stops."], "With School Edition", ["They open the handover sheet.", "They teach the routine you set.", "You eat dinner."]],
+  list: [["School Edition resource package", "Everything in one place"], ["Editable materials with your brand", "Your school’s name on every sheet"], ["Student progress resources", "Every instructor sees the same record"], ["Instructor handover templates", "Where we stopped, who to watch"], ["Shared coaching routine templates", "One way of running class"], ["Practical implementation guide", "First steps, in order"], ["License for all instructors", "One location, one payment"]],
+  deal: "You built the school. It shouldn’t stop every time you step off the mat.",
   small: "Files and templates, not software. One school location, no resale. 7-day guarantee.",
 },
 ];
