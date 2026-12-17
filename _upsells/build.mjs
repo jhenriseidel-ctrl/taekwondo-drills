@@ -69,6 +69,7 @@ ${WIDGET}
 </main>
 ${foot}
 ${pixel(u)}
+<script>document.querySelector('.up').addEventListener('click',function(e){e.preventDefault();var y=document.getElementById('yes');scrollTo(0,y.getBoundingClientRect().top+scrollY-10)})</script>
 </body>
 </html>
 `; };
